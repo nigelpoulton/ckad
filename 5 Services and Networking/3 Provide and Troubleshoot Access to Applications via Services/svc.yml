@@ -7,7 +7,6 @@ spec:
   ports:
   - port: 9000
     targetPort: 8080
-  ipFamilyPolicy: PreferDualStack
   selector:
     course: ckad
 
