@@ -15,7 +15,7 @@ spec:
     spec:
       initContainers:
       - name: check-db-ready
-        image: postgres:9.6.5
+        image: public.ecr.aws/docker/library/postgres:14
         command: ['sh', '-c', 
           'until pg_isready -h postgres -p 5432; 
           do echo waiting for database; sleep 2; done;']

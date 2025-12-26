@@ -15,11 +15,11 @@ spec:
     spec:
       containers:
         - name: adminer # sidecar postgres web ui
-          image: adminer
+          image: adminer:latest
           ports:
             - containerPort: 8080
         - name: postgres
-          image: postgres
+          image: public.ecr.aws/docker/library/postgres:14
           imagePullPolicy: IfNotPresent
         
           ports:

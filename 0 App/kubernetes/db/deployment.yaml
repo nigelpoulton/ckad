@@ -15,13 +15,15 @@ spec:
     spec:
       containers:
         - name: db
-          image: postgres
+          imagePullPolicy: IfNotPresent
+          image: public.ecr.aws/docker/library/postgres:14
           envFrom:
             - configMapRef:
                 name: db-access
           ports:
             - containerPort: 5432
         - name: adminer # sidecar postgres web ui
-          image: adminer
+          imagePullPolicy: IfNotPresent
+          image: public.ecr.aws/docker/library/adminer:latest
           ports:
             - containerPort: 8080
