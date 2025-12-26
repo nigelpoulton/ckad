@@ -16,6 +16,8 @@ spec:
       containers:
         - name: frontend
           env:
+            - name: NODE_OPTIONS
+              value: "--openssl-legacy-provider"
             - name: API_URL
               value: http://api.kubernetes.docker.internal
           image: pluralsight_vue:latest
